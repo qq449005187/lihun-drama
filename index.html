@@ -26,7 +26,7 @@ for(let i=1;i<=VN;i++){
   const c=document.createElement('div');c.className='card pending';c.id='v_'+id;
   c.innerHTML='<div class="ph" style="height:90px">'+id+' 生成中…</div><div class="cap">'+id+'</div>';
   vg.appendChild(c);
-  fetch('videos/'+id+'.mp4',{method:'HEAD'}).then(r=>{ if(r.ok){ markReady(id); } }).catch(()=>{});
+  fetch('videos/'+id+'.mp4?r='+Date.now(),{method:'HEAD'}).then(r=>{ if(r.ok){ markReady(id); } }).catch(()=>{});
 }
 function markReady(id){
   const c=document.getElementById('v_'+id); if(!c||c.className==='card done')return;
@@ -35,7 +35,7 @@ function markReady(id){
 }
 function loadVid(btn,id){
   btn.textContent='下载中…';
-  fetch('videos/'+id+'.mp4').then(r=>r.blob()).then(b=>{
+  fetch('videos/'+id+'.mp4?r='+Date.now()).then(r=>r.blob()).then(b=>{
     const v=document.createElement('video');v.controls=true;v.style.width='100%';v.src=URL.createObjectURL(b);v.play&&0;
     const box=document.getElementById('v_'+id);box.insertBefore(v,box.firstChild);
     const ph=box.querySelector('.ph');if(ph)ph.remove();
